@@ -1,0 +1,34 @@
+name: farmland-irrigation-engineering-tender-radar
+display_name: "农田灌溉工程招投标商机雷达"
+display_name_en: "Farmland Irrigation Engineering Tender Radar"
+short_description: "面向农田灌溉工程供应商查询灌区续建配套与节水改造、灌溉泵站、渠道与管道灌溉、喷灌/微灌/滴灌、农田机井、蓄水池、水肥一体化等招采公告及结果，区分含灌溉子项的高标准农田/农田水利/乡村振兴综合项目与纯水利工程或市政给排水。"
+description: "面向农田灌溉工程相关供应商发现公开招采线索。根据公告采购标的识别灌区续建配套与节水改造、灌溉泵站、渠道与管道灌溉、喷灌/微灌/滴灌、农田机井、灌溉蓄水池、水肥一体化、田间灌溉设施等建设内容，含新建与改造、勘测设计、施工、监理、验收等阶段。农田灌溉作为子项嵌入高标准农田建设、农田水利或乡村振兴综合项目的不自动视为独立灌溉工程，分别标注；纯水利工程、市政给水排水、污水处理及智慧水务软件平台与工程建设不同，仅作背景时标同词跨域命中。默认全国近30天第1页，分析默认近6个月有限样本；按类别、地区、时间、金额、采购人和企业筛选，输出清单与核验状态。以公告原文及采购文件为准，不虚构工程范围、投资、标段或资质。"
+default_prompt: "请使用 $farmland-irrigation-engineering-tender-radar 帮我查询农田灌溉工程（灌区续建配套与节水改造、灌溉泵站、渠道与管道灌溉、喷灌/微灌/滴灌、农田机井、蓄水池、水肥一体化等）相关的招采公告与结果，按公告原文区分独立灌溉工程、含灌溉子项的高标准农田/农田水利/乡村振兴综合项目与纯水利工程或市政给排水，并给出核验状态与原文链接。"
+examples_zh:
+  - "查全国近30天农田灌溉工程施工与勘测设计招标公告，先看第1页。"
+  - "查河南灌区续建配套与节水改造项目，区分独立灌溉工程、含灌溉子项的高标准农田项目与纯水利工程。"
+  - "分析近6个月农田灌溉工程中标公告的地区与建设内容分布，说明样本范围和限制。"
+examples_en:
+  - "Find nationwide construction and survey-design tenders for farmland irrigation works from the past 30 days, starting with page one."
+  - "Find irrigation-district rehabilitation projects in Henan, distinguishing standalone irrigation works, high-standard farmland projects with irrigation sub-items and pure water-control works."
+  - "Analyze the regional and scope distribution of farmland irrigation engineering awards over six months, stating sample limits."
+interface:
+  type: retrieval
+  category: tender
+  display_name: "农田灌溉工程招投标商机雷达"
+  default_prompt: "请使用 $farmland-irrigation-engineering-tender-radar 帮我查询农田灌溉工程（灌区续建配套与节水改造、灌溉泵站、渠道与管道灌溉、喷灌/微灌/滴灌、农田机井、蓄水池、水肥一体化等）相关的招采公告与结果，按公告原文区分独立灌溉工程、含灌溉子项的高标准农田/农田水利/乡村振兴综合项目与纯水利工程或市政给排水，并给出核验状态与原文链接。"
+  data_source: "世舶招投标数据 API"
+  supports:
+    - "招标公告查询"
+    - "中标结果查询"
+    - "采购意向查询"
+    - "变更澄清查询"
+    - "按地区/时间/金额/采购人筛选"
+    - "近6个月样本分析"
+  defaults:
+    area: "全国"
+    date_range_days: 30
+    page: 1
+    page_size: 10
+    analysis_window_months: 6
+    analysis_max_pages: 5
